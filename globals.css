@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  color: #0B2341;
+  background: #FFFFFF;
+}
+
+::selection {
+  background: #C89B3C;
+  color: #0B2341;
+}
+
+*:focus-visible {
+  outline: 2px solid #C89B3C;
+  outline-offset: 3px;
+}
+
+/* Signature: thin gold hairline with a small scale/diamond mark — echoes the balanza motif used across the site */
+.gold-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(200,155,60,0.6), transparent);
+}
+.gold-divider::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: #C89B3C;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #C89B3C;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* subtle paper texture used sparingly on dark sections to avoid a flat block of navy */
+.navy-texture {
+  background-image: radial-gradient(circle at 15% 20%, rgba(200,155,60,0.06), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(200,155,60,0.05), transparent 45%);
+}
